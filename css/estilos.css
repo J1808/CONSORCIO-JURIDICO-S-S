@@ -1,0 +1,153 @@
+/* ====== FONDO ANIMADO OLAS ====== */
+body {
+  margin: 0;
+  font-family: 'Georgia', serif;
+  color: #1f2839;
+
+  /* Fondo animado tipo olas con tu paleta */
+  background: linear-gradient(-45deg, #f5f5ef, #b69d74, #877557, #b69d74);
+  background-size: 400% 400%;
+  animation: fondoOlas 20s ease infinite;
+}
+
+@keyframes fondoOlas {
+  0% { background-position: 0% 50%; }
+  25% { background-position: 50% 100%; }
+  50% { background-position: 100% 50%; }
+  75% { background-position: 50% 0%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ====== MENÚ ====== */
+nav {
+  background-color: rgba(31, 40, 57, 0.9);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+nav ul { display: flex; justify-content: center; padding: 10px 0; margin: 0; list-style: none; }
+nav ul li { margin: 0 15px; }
+nav ul li a { text-decoration: none; color: #f5f5ef; font-weight: bold; transition: color 0.3s; }
+nav ul li a:hover { color: #b69d74; }
+
+/* ====== SOBRE MÍ ====== */
+.sobre { padding: 60px 20px; text-align: center; }
+
+/* Carta de presentación */
+.carta-presentacion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.carta-presentacion .foto {
+  width: 200px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.carta-presentacion .descripcion {
+  max-width: 700px;
+  font-size: 1.2rem;
+  line-height: 1.8;
+  text-align: justify;
+}
+
+/* Títulos académicos con escala de colores */
+.titulos-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.titulo-rectangulo {
+  padding: 15px 20px;
+  border-radius: 10px;
+  max-width: 700px;
+  color: #f5f5ef;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: aparecer 0.7s forwards;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Escala de colores para títulos */
+.titulo-rectangulo:nth-child(1) { background-color: #b69d74; }
+.titulo-rectangulo:nth-child(2) { background-color: #a8895d; }
+.titulo-rectangulo:nth-child(3) { background-color: #98744a; }
+.titulo-rectangulo:nth-child(4) { background-color: #85603c; }
+.titulo-rectangulo:nth-child(5) { background-color: #704e32; }
+
+@keyframes aparecer { to { opacity: 1; transform: translateY(0); } }
+
+/* ====== SERVICIOS ====== */
+.servicios { padding: 60px 20px; text-align: center; }
+.cards-servicios { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+
+.card {
+  background-color: #b69d74; /* base */
+  color: #f5f5ef;
+  width: 250px;
+  height: 150px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.3s, background-image 0.5s, background-color 0.3s;
+  background-size: cover;
+  background-position: center;
+  text-align: center;
+  padding: 10px;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  background-color: #1f2839; /* más oscuro */
+  color: #f5f5ef; /* texto claro */
+}
+
+/* ====== CONTACTO ====== */
+.contacto { padding: 60px 20px; text-align: center; }
+.botones-contacto { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+
+.btn-whatsapp, .btn-correo {
+  padding: 12px 25px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  color: #f5f5ef;
+  transition: transform 0.3s, background-color 0.3s;
+}
+
+.btn-whatsapp {
+  background-color: #25D366;
+}
+
+.btn-whatsapp:hover {
+  transform: scale(1.05);
+  background-color: #128C7E;
+}
+
+.btn-correo {
+  background-color: #0078D4;
+}
+
+.btn-correo:hover {
+  transform: scale(1.05);
+  background-color: #005A9E;
+}
+
+/* ====== RESPONSIVO ====== */
+@media (max-width: 700px) {
+  .carta-presentacion .foto { width: 150px; }
+  .titulo-rectangulo { max-width: 90%; font-size: 1rem; }
+  .card { width: 90%; height: 150px; }
+  nav ul { flex-direction: column; }
+  nav ul li { margin: 10px 0; }
+}
